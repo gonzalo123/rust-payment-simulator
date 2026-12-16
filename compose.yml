@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: ${DB_IMAGE:-postgres:17-alpine}
     environment:
       POSTGRES_USER: pulse
       POSTGRES_PASSWORD: pulse
@@ -14,7 +14,11 @@ services:
   api:
     init: true
     image: ${API_IMAGE:-pulse-api:local}
-    build: ./back
+    build:
+      context: ./back
+      args:
+        RUST_IMAGE: ${RUST_IMAGE:-rust:1-bookworm}
+        DEBIAN_IMAGE: ${DEBIAN_IMAGE:-debian:bookworm-slim}
     environment:
       DATABASE_URL: postgres://pulse:pulse@db/pulse
     depends_on:
@@ -22,7 +26,11 @@ services:
         condition: service_healthy
   web:
     image: ${WEB_IMAGE:-pulse-web:local}
-    build: ./front
+    build:
+      context: ./front
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:24-alpine}
+        NGINX_IMAGE: ${NGINX_IMAGE:-nginx:alpine}
     ports:
       - "127.0.0.1:${PORT:-8080}:80"
     depends_on:
