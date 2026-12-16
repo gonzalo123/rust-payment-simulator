@@ -1,0 +1,319 @@
+@import "tailwindcss";
+body {
+  font:
+    14px "Inter Variable",
+    sans-serif;
+  color: #141c35;
+  background: #f5f7fb;
+  letter-spacing: -0.015em;
+}
+header {
+  background: #121931;
+  color: white;
+}
+main,
+nav {
+  width: min(1200px, 93%);
+  margin: auto;
+}
+nav,
+nav button,
+.connection,
+.brand,
+.control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav {
+  height: 68px;
+  gap: 30px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 760;
+  letter-spacing: -1px;
+  margin-right: 22px;
+}
+.brand svg {
+  color: #8e83ff;
+}
+button,
+select {
+  cursor: pointer;
+}
+nav button {
+  height: 100%;
+  font-weight: 550;
+  color: #aab3cb;
+  border-bottom: 3px solid transparent;
+  padding: 3px 4px 0;
+}
+nav .selected,
+nav button:hover {
+  color: white;
+  border-color: #9187ff;
+}
+.connection {
+  margin-left: auto;
+  font-size: 13px;
+  color: #dce1f0;
+}
+i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.connection i {
+  box-shadow: 0 0 0 4px #ffffff10;
+}
+main {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 18px;
+  padding: 34px 0;
+}
+h1 {
+  font-size: 30px;
+  font-weight: 720;
+  letter-spacing: -1.1px;
+}
+h2 {
+  font-size: 17px;
+  font-weight: 660;
+  letter-spacing: -0.5px;
+}
+.control {
+  border: 1px solid #dadee9;
+  background: white;
+  border-radius: 9px;
+  padding: 0 14px;
+  height: 41px;
+  font-weight: 550;
+  box-shadow: 0 1px 3px #12294f08;
+  position: relative;
+}
+select {
+  appearance: none;
+  padding: 10px 24px 10px 0;
+  margin-right: -24px;
+  z-index: 1;
+}
+.primary {
+  background: #584bec;
+  color: white;
+  border-color: transparent;
+  padding: 0 19px;
+}
+.primary:hover {
+  background: #4436d1;
+}
+article {
+  min-width: 0;
+  background: white;
+  box-shadow: 0 2px 4px #24396e05;
+  border-radius: 15px;
+  border: 1px solid #e3e7f0;
+  padding: 21px;
+}
+.metric {
+  position: relative;
+  color: #58657f;
+  font-weight: 540;
+}
+.badge,
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
+}
+strong {
+  display: block;
+  color: #111a31;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  margin-top: 14px;
+}
+.spark {
+  position: absolute;
+  right: 14px;
+  bottom: 19px;
+  width: 32%;
+  height: 39px;
+}
+.metric:first-child .spark {
+  width: 18%;
+}
+.muted,
+.recharts-cartesian-axis {
+  font-size: 12px;
+  color: #64718a;
+}
+.recharts-cartesian-axis text {
+  fill: #73809a;
+}
+.donut,
+.donut div {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  text-align: center;
+}
+.donut {
+  width: 132px;
+  height: 132px;
+  margin: 12px auto 15px;
+}
+.donut div {
+  width: 98px;
+  height: 98px;
+  background: white;
+}
+.donut b {
+  font-size: 22px;
+  letter-spacing: -0.8px;
+}
+b {
+  font-weight: 620;
+}
+.tablebox {
+  padding: 0;
+  overflow: hidden;
+}
+table {
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 13px;
+  color: #5a6780;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 12px 21px;
+  border-top: 1px solid #edf0f6;
+}
+th {
+  background: #f9fafe;
+  font-size: 12px;
+  font-weight: 550;
+}
+td:first-child,
+td:last-child {
+  font-weight: 610;
+  color: #19243e;
+}
+tr > *:last-child {
+  text-align: right;
+}
+td > svg,
+.logo {
+  vertical-align: middle;
+  margin-right: 9px;
+}
+td > svg {
+  display: inline;
+}
+.logo {
+  background: #eeebff;
+  color: #6050ec;
+}
+.Bolt,
+.Lunar {
+  background: #fff1dd;
+  color: #e48a13;
+}
+.Bloom,
+.Wave {
+  background: #ddf8f3;
+  color: #079580;
+}
+.Peak,
+.Arc {
+  background: #e8f1ff;
+  color: #3a77db;
+}
+.good,
+.bad {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 30px;
+  padding: 4px 9px;
+  background: #dff8ef;
+  color: #078363;
+  font-size: 12px;
+  font-weight: 550;
+}
+.bad {
+  background: #ffeaef;
+  color: #c93155;
+}
+td i {
+  width: 6px;
+  height: 6px;
+}
+footer {
+  text-align: center;
+  color: #66738e;
+  font-size: 12px;
+}
+@media (max-width: 1150px) {
+  .metric:first-child .spark {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    gap: 0 18px;
+    padding-top: 12px;
+  }
+  .connection {
+    order: -1;
+  }
+  .brand {
+    order: -2;
+  }
+  nav button {
+    height: 48px;
+  }
+  main {
+    padding-top: 20px;
+    gap: 14px;
+  }
+  article {
+    padding: 14px;
+  }
+  .metric {
+    font-size: 12px;
+    padding: 12px;
+  }
+  .spark {
+    display: none;
+  }
+  h2 {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  strong {
+    font-size: clamp(16px, 4.7vw, 23px);
+  }
+  td,
+  th {
+    padding: 10px;
+  }
+  .badge {
+    width: 22px;
+    height: 22px;
+  }
+}

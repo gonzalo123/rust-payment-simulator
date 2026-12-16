@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: pulse
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pulse"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  api:
+    init: true
+    image: ${API_IMAGE:-pulse-api:local}
+    build: ./back
+    environment:
+      DATABASE_URL: postgres://pulse:pulse@db/pulse
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    image: ${WEB_IMAGE:-pulse-web:local}
+    build: ./front
+    ports:
+      - "127.0.0.1:${PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  data:
