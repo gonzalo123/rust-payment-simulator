@@ -12,6 +12,8 @@ Now we delegate part of the code generation to AI. The agent can write the code,
 
 So I decided to build a small PoC. I wanted to do something I normally do with Python, but this time with Rust.
 
+![Gonzalo holds a declined €109.57 receipt beside the Pulse dashboard while cargo check reports success.](doc/pulse-cover.png)
+
 ## A payment simulator
 
 I called the application Pulse. The backend generates fake payments and stores them in PostgreSQL. The frontend is a React application. It shows a graph with the last 60 seconds of activity and a list of recent payments.
